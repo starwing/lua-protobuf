@@ -410,11 +410,11 @@ static size_t lpb_writevalue(pb_Buffer *b, int type, lpb_Value v) {
     case PB_Tbool: return pb_addvarint32(b, v.u32);
     case PB_Tdouble: return pb_addfixed64(b, pb_encode_double((double)v.lnum));
     case PB_Tfloat: return pb_addfixed32(b, pb_encode_float((float)v.lnum));
-    case PB_Tfixed32: return pb_addfixed32(b, v.u32);
-    case PB_Tsfixed32: return pb_addfixed32(b, v.u32);
+    case PB_Tfixed32: return pb_addfixed32(b, (uint32_t)v.u64);
+    case PB_Tsfixed32: return pb_addfixed32(b, (uint32_t)v.u64);
     case PB_Tint32: return pb_addvarint64(b, pb_expandsig((uint32_t)v.u64));
-    case PB_Tuint32: return pb_addvarint32(b, v.u32);
-    case PB_Tsint32: return pb_addvarint32(b, pb_encode_sint32(v.u32));
+    case PB_Tuint32: return pb_addvarint32(b, (uint32_t)v.u64);
+    case PB_Tsint32: return pb_addvarint32(b, pb_encode_sint32((uint32_t)v.u64));
     case PB_Tfixed64: return pb_addfixed64(b, v.u64);
     case PB_Tsfixed64: return pb_addfixed64(b, v.u64);
     case PB_Tint64:
